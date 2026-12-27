@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Portfolio de proyectos en Google Apps Script y desarrollo web frontend (IFCD0210: UF1841, UF1842, UF1843) de Adrián Sánchez.">
+  <title>Portfolio Google Apps Script | Perfil Junior IFCD0210</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mediaqueries.css">
+
+  <script defer src="js/script.js"></script>
+
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="https://www.linkedin.com/in/adri%C3%A1n-s%C3%A1nchez-montero-958230151/" class="brand" target="_blank">
+        <span class="brand-badge" aria-hidden="true"><svg xmlns="http://w3.org" width="20" height="20"
+            viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10.67H6.12V17.34H8.34ZM7.23 9.76C8.01 9.76 8.49 9.24 8.49 8.59C8.48 7.93 8.01 7.42 7.25 7.42C6.48 7.42 6 7.93 6 8.59C6 9.24 6.47 9.76 7.21 9.76H7.23ZM18 17.34V13.56C18 11.53 16.92 10.59 15.47 10.59C14.32 10.59 13.8 11.22 13.51 11.67V10.67H11.29C11.32 11.28 11.29 17.34 11.29 17.34H13.51V13.62C13.51 13.42 13.52 13.22 13.58 13.08C13.74 12.68 14.11 12.27 14.73 12.27C15.53 12.27 15.86 12.88 15.86 13.77V17.34H18Z" />
+          </svg></span>
+        <span>Adrián Sánchez · Apps Script</span>
+      </a>
+      <div class="header-actions">
+        <a href="https://github.com/Adrian97-alt/Portafolio" class="btn" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+        <button type="button" class="btn" id="theme-toggle" aria-label="Cambiar entre modo claro y oscuro">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-label">Oscuro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <span class="hero-tag">Perfil Junior · IFCD0210 (MF0491_3)</span>
+      <h1 id="hero-title">Automatizaciones con Google Apps Script</h1>
+      <p>
+        Repositorio personal donde recopilo mis primeros proyectos prácticos conectando Google Sheets, Docs, Drive,
+        Gmail y barras laterales HTML. Web construida sin frameworks externos con HTML5 semántico, CSS3 y JavaScript
+        vanilla.
+      </p>
+      <ul class="skills-list" aria-label="Tecnologías y módulos">
+        <li>UF1841 · HTML5 y CSS3</li>
+        <li>UF1842 · JavaScript Vanilla</li>
+        <li>UF1843 · Usabilidad y Accesibilidad</li>
+        <li>Google Apps Script (Básico)</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="projects-heading">
+      <div class="toolbar">
+        <h2 id="projects-heading" class="visually-hidden"
+          style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Proyectos</h2>
+        <div class="filter-group" role="group" aria-label="Filtrar proyectos por categoría">
+          <button type="button" class="filter-btn" data-filter="Todos" aria-pressed="true">Todos</button>
+          <button type="button" class="filter-btn" data-filter="Sheets" aria-pressed="false">Sheets</button>
+          <button type="button" class="filter-btn" data-filter="Gmail" aria-pressed="false">Gmail</button>
+          <button type="button" class="filter-btn" data-filter="Docs" aria-pressed="false">Docs</button>
+          <button type="button" class="filter-btn" data-filter="HTML Service" aria-pressed="false">HTML Service</button>
+        </div>
+        <p class="project-count" id="project-count" aria-live="polite"></p>
+      </div>
+
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
+
+    <section class="education-section" aria-labelledby="edu-heading">
+      <h2 id="edu-heading">Base formativa aplicada en este portfolio</h2>
+      <div class="edu-grid">
+        <article class="edu-card">
+          <h3>UF1841 · Lenguajes de marcas</h3>
+          <p>Estructura semántica HTML5 (<code>header</code>, <code>main</code>, <code>section</code>,
+            <code>article</code>) y estilos CSS3 con variables, Grid y Flexbox.</p>
+        </article>
+        <article class="edu-card">
+          <h3>UF1842 · Lenguajes de guion</h3>
+          <p>Manipulación del DOM, filtrado dinámico, renderizado desde un array de objetos, portapapeles y persistencia
+            con <code>localStorage</code>.</p>
+        </article>
+        <article class="edu-card">
+          <h3>UF1843 · Pruebas y accesibilidad</h3>
+          <p>Navegación por teclado, contraste adecuado, <code>aria-pressed</code>, modal con
+            <code>role="dialog"</code>, cierre con <code>Escape</code> y retorno de foco.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 · Portfolio de perfil junior · Proyectos reales de Google Apps Script · Adrián Sánchez Montero.</p>
+    </div>
+  </footer>
+
+  <!-- Modal de detalle de proyecto -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+    aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span id="modal-icon" class="card-icon" aria-hidden="true"></span>
+          <div>
+            <h2 id="modal-title"></h2>
+            <span id="modal-badge" class="card-badge"></span>
+          </div>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar ventana">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <h3>¿Qué problema resuelve?</h3>
+        <p id="modal-summary"></p>
+
+        <h3>¿Qué aprendí con este proyecto?</h3>
+        <ul id="modal-learnings"></ul>
+
+        <div class="req-box">
+          <strong>Requisitos y permisos:</strong> <span id="modal-req"></span>
+        </div>
+
+        <div class="code-tabs">
+          <div class="tab-buttons" role="tablist" aria-label="Archivos de código" id="modal-tabs"></div>
+          <div style="display:flex;align-items:center;gap:0.6rem;">
+            <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+            <button type="button" class="btn" id="copy-code-btn">Copiar código</button>
+          </div>
+        </div>
+        <pre class="code-block"><code id="modal-code"></code></pre>
+      </div>
+
+      <div class="modal-footer">
+        <a href="#" id="modal-repo-link" class="btn" target="_blank" rel="noopener noreferrer">Ver en GitHub</a>
+        <button type="button" class="btn btn-primary" id="modal-close-footer">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

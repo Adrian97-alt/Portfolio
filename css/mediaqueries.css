@@ -1,0 +1,8 @@
+@media (max-width: 600px) {
+      .header-inner {
+        flex-wrap: wrap;
+      }
+      .card-actions {
+        flex-direction: column;
+      }
+    }

@@ -1,27 +1,30 @@
 /* =====================================================================
        UF1842: Datos centralizados de los 4 proyectos reales de Apps Script
        ===================================================================== */
-    const proyectos = [
+const proyectos = [
+  {
+    id: "consultora-tareas-email",
+    titulo: "Envío de tareas pendientes (Consultora Financiera)",
+    categoria: "Gmail",
+    etiquetas: ["Sheets", "Gmail", "Filtros"],
+    icono: "⚡",
+    resumen:
+      "Menú personalizado en Google Sheets que pide el nombre de un responsable, filtra visualmente sus tareas no completadas y le envía un correo HTML replicando los colores y estructura de la tabla original.",
+    queAprendi: [
+      "Crear menús y cuadros de diálogo en Sheets con SpreadsheetApp.getUi() y ui.prompt().",
+      "Leer en bloque valores, fondos y colores de texto para conservar el estilo visual en el correo.",
+      "Aplicar filtros dinámicos con newFilterCriteria() y forzar su visualización mediante SpreadsheetApp.flush().",
+      "Construir una tabla HTML con estilos en línea y enviarla con GmailApp.sendEmail().",
+      "Validar entradas vacías y comprobar que exista un correo destino antes de enviar.",
+    ],
+    requisitos:
+      'Hoja llamada "Hoja 1" con encabezados en B8:J8 y datos en B9:J23 (Col D: Responsable, Col E: Email, Col J: Estado). Requiere permisos de Sheets y Gmail.',
+    urlRepo:
+      "https://github.com/Adrian97-alt/Portafolio-Adrian-Sanchez-Montero",
+    archivos: [
       {
-        id: 'consultora-tareas-email',
-        titulo: 'Envío de tareas pendientes (Consultora Financiera)',
-        categoria: 'Gmail',
-        etiquetas: ['Sheets', 'Gmail', 'Filtros'],
-        icono: '⚡',
-        resumen: 'Menú personalizado en Google Sheets que pide el nombre de un responsable, filtra visualmente sus tareas no completadas y le envía un correo HTML replicando los colores y estructura de la tabla original.',
-        queAprendi: [
-          'Crear menús y cuadros de diálogo en Sheets con SpreadsheetApp.getUi() y ui.prompt().',
-          'Leer en bloque valores, fondos y colores de texto para conservar el estilo visual en el correo.',
-          'Aplicar filtros dinámicos con newFilterCriteria() y forzar su visualización mediante SpreadsheetApp.flush().',
-          'Construir una tabla HTML con estilos en línea y enviarla con GmailApp.sendEmail().',
-          'Validar entradas vacías y comprobar que exista un correo destino antes de enviar.'
-        ],
-        requisitos: 'Hoja llamada "Hoja 1" con encabezados en B8:J8 y datos en B9:J23 (Col D: Responsable, Col E: Email, Col J: Estado). Requiere permisos de Sheets y Gmail.',
-        urlRepo: 'https://github.com/Adrian97-alt/Portafolio-Adrian-Sanchez-Montero',
-        archivos: [
-          {
-            nombre: 'Código.gs',
-            codigo: `/**
+        nombre: "Código.gs",
+        codigo: `/**
  * Añade un menú personalizado al abrir la hoja como alternativa rápida al botón.
  */
 function onOpen() {
@@ -153,29 +156,32 @@ function filtrarYEnviarCorreo() {
 
   GmailApp.sendEmail(emailDestino, asunto, '', { htmlBody: cuerpoHtml });
   ui.alert(\`✅ Correo enviado correctamente a \${nombreReal} (\${emailDestino}) con \${filasFiltradas.length} tareas pendientes.\`);
-}`
-          }
-        ]
+}`,
       },
+    ],
+  },
+  {
+    id: "taller-dashboard-financiero",
+    titulo: "Dashboard financiero automático (Taller Mecánico)",
+    categoria: "Sheets",
+    etiquetas: ["Sheets", "Gráficos", "KPIs"],
+    icono: "📊",
+    resumen:
+      'Genera o actualiza de forma idempotente la pestaña "Dashboard Taller" con 4 tarjetas KPI vinculadas por fórmulas y 4 gráficos nativos a partir de la hoja "Datos Financieros".',
+    queAprendi: [
+      "Comprobar la existencia de la pestaña origen y limpiar gráficos/contenido previo antes de regenerar.",
+      "Combinar celdas, dar formato numérico (€ y %) y conectar KPIs mediante fórmulas dinámicas.",
+      "Crear gráficos combo, anillo (pieHole), barras horizontales y área con EmbeddedChartBuilder.",
+      "Ocultar líneas de cuadrícula y actualizar la interfaz al instante con SpreadsheetApp.flush().",
+    ],
+    requisitos:
+      'Pestaña "Datos Financieros" con totales anuales en fila 17 y datos en el rango A4:R17. Requiere permisos de Google Sheets.',
+    urlRepo:
+      "https://github.com/Adrian97-alt/Portafolio-Adrian-Sanchez-Montero",
+    archivos: [
       {
-        id: 'taller-dashboard-financiero',
-        titulo: 'Dashboard financiero automático (Taller Mecánico)',
-        categoria: 'Sheets',
-        etiquetas: ['Sheets', 'Gráficos', 'KPIs'],
-        icono: '📊',
-        resumen: 'Genera o actualiza de forma idempotente la pestaña "Dashboard Taller" con 4 tarjetas KPI vinculadas por fórmulas y 4 gráficos nativos a partir de la hoja "Datos Financieros".',
-        queAprendi: [
-          'Comprobar la existencia de la pestaña origen y limpiar gráficos/contenido previo antes de regenerar.',
-          'Combinar celdas, dar formato numérico (€ y %) y conectar KPIs mediante fórmulas dinámicas.',
-          'Crear gráficos combo, anillo (pieHole), barras horizontales y área con EmbeddedChartBuilder.',
-          'Ocultar líneas de cuadrícula y actualizar la interfaz al instante con SpreadsheetApp.flush().'
-        ],
-        requisitos: 'Pestaña "Datos Financieros" con totales anuales en fila 17 y datos en el rango A4:R17. Requiere permisos de Google Sheets.',
-        urlRepo: 'https://github.com/Adrian97-alt/Portafolio-Adrian-Sanchez-Montero',
-        archivos: [
-          {
-            nombre: 'Código.gs',
-            codigo: `/**
+        nombre: "Código.gs",
+        codigo: `/**
  * Crea un menú personalizado al abrir la hoja de cálculo.
  */
 function onOpen() {
@@ -319,29 +325,32 @@ function generarDashboardTaller() {
 
   SpreadsheetApp.flush();
   SpreadsheetApp.getUi().alert("✅ ¡Dashboard generado con éxito en la pestaña 'Dashboard Taller'!");
-}`
-          }
-        ]
+}`,
       },
+    ],
+  },
+  {
+    id: "barra-lateral-estilos",
+    titulo: "Barra lateral de estilos personalizados (Google Sheets)",
+    categoria: "HTML Service",
+    etiquetas: ["HtmlService", "Bootstrap 5", "PropertiesService"],
+    icono: "🎨",
+    resumen:
+      "Complemento con barra lateral HTML que permite crear, guardar, aplicar y eliminar estilos de celda reutilizables (color de texto, fondo y tamaño de fuente) persistiendo los datos en el documento.",
+    queAprendi: [
+      "Comunicar HTML cliente y servidor Apps Script mediante google.script.run y withSuccessHandler().",
+      "Crear y eliminar controles dinámicamente en el DOM (UF1842) sincronizando vistas previas de color.",
+      "Guardar, cargar y eliminar propiedades del documento con PropertiesService.getDocumentProperties().",
+      "Diferenciar entre limpiar solo formatos (clear({ formatOnly: true })) y borrar todo el rango seleccionado.",
+    ],
+    requisitos:
+      'Requiere crear ambos archivos ("Código.gs" y "barraLateral.html") en el proyecto de Apps Script y otorgar permisos de Google Sheets.',
+    urlRepo:
+      "https://github.com/Adrian97-alt/Portafolio-Adrian-Sanchez-Montero",
+    archivos: [
       {
-        id: 'barra-lateral-estilos',
-        titulo: 'Barra lateral de estilos personalizados (Google Sheets)',
-        categoria: 'HTML Service',
-        etiquetas: ['HtmlService', 'Bootstrap 5', 'PropertiesService'],
-        icono: '🎨',
-        resumen: 'Complemento con barra lateral HTML que permite crear, guardar, aplicar y eliminar estilos de celda reutilizables (color de texto, fondo y tamaño de fuente) persistiendo los datos en el documento.',
-        queAprendi: [
-          'Comunicar HTML cliente y servidor Apps Script mediante google.script.run y withSuccessHandler().',
-          'Crear y eliminar controles dinámicamente en el DOM (UF1842) sincronizando vistas previas de color.',
-          'Guardar, cargar y eliminar propiedades del documento con PropertiesService.getDocumentProperties().',
-          'Diferenciar entre limpiar solo formatos (clear({ formatOnly: true })) y borrar todo el rango seleccionado.'
-        ],
-        requisitos: 'Requiere crear ambos archivos ("Código.gs" y "barraLateral.html") en el proyecto de Apps Script y otorgar permisos de Google Sheets.',
-        urlRepo: 'https://github.com/Adrian97-alt/Portafolio-Adrian-Sanchez-Montero',
-        archivos: [
-          {
-            nombre: 'Código.gs',
-            codigo: `let estilos_sheet = PropertiesService.getDocumentProperties();
+        nombre: "Código.gs",
+        codigo: `let estilos_sheet = PropertiesService.getDocumentProperties();
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Menu Adrian')
@@ -392,11 +401,11 @@ function borrarEstilos() {
 
 function borrarTodo() {
   SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().getActiveRange().clear();
-}`
-          },
-          {
-            nombre: 'barraLateral.html',
-            codigo: `<!DOCTYPE html>
+}`,
+      },
+      {
+        nombre: "barraLateral.html",
+        codigo: `<!DOCTYPE html>
 <html>
 <head>
   <base target="_top">
@@ -480,29 +489,32 @@ function borrarTodo() {
     };
   <\/script>
 </body>
-</html>`
-          }
-        ]
+</html>`,
       },
+    ],
+  },
+  {
+    id: "certificados-docs-pdf-email",
+    titulo: "Combinar correspondencia: Certificados en Docs, PDF y Gmail",
+    categoria: "Docs",
+    etiquetas: ["Docs", "Drive", "PDF", "getValues"],
+    icono: "📄",
+    resumen:
+      "Versión optimizada con getValues() y setValues() que duplica una plantilla de Google Docs, sustituye marcadores desde un documento base, genera varios documentos sin copiar y pegar, exporta a PDF en Drive y envía cada certificado por correo marcando el estado en la hoja.",
+    queAprendi: [
+      "Optimizar lecturas y escrituras en Sheets usando getValues() y setValues() en bloque en lugar de consultar celda a celda.",
+      "Duplicar plantillas con DriveApp, reemplazar marcadores con DocumentApp y exportar a PDF.",
+      "Adjuntar PDFs en GmailApp.sendEmail() y controlar duplicados con una columna de verificación.",
+      "Corregir errores reales de JavaScript como getDate() frente a getDay() y el alcance de variables.",
+    ],
+    requisitos:
+      "Hoja con columnas A:H (Nombre, DNI, Curso, Empresa, Calificación, Check, Fecha, Email) y plantilla Docs con marcadores <<curso>>, <<empresa>>, <<nombre>>, <<dni>>, <<calific>>, <<fecha>> e imagen incrustada (revisar salto de página al exportar a PDF).",
+    urlRepo:
+      "https://github.com/Adrian97-alt/Portafolio-Adrian-Sanchez-Montero",
+    archivos: [
       {
-        id: 'certificados-docs-pdf-email',
-        titulo: 'Combinar correspondencia: Certificados en Docs, PDF y Gmail',
-        categoria: 'Docs',
-        etiquetas: ['Docs', 'Drive', 'PDF', 'getValues'],
-        icono: '📄',
-        resumen: 'Versión optimizada con getValues() y setValues() que duplica una plantilla de Google Docs, sustituye marcadores desde un documento base, genera varios documentos sin copiar y pegar, exporta a PDF en Drive y envía cada certificado por correo marcando el estado en la hoja.',
-        queAprendi: [
-          'Optimizar lecturas y escrituras en Sheets usando getValues() y setValues() en bloque en lugar de consultar celda a celda.',
-          'Duplicar plantillas con DriveApp, reemplazar marcadores con DocumentApp y exportar a PDF.',
-          'Adjuntar PDFs en GmailApp.sendEmail() y controlar duplicados con una columna de verificación.',
-          'Corregir errores reales de JavaScript como getDate() frente a getDay() y el alcance de variables.'
-        ],
-        requisitos: 'Hoja con columnas A:H (Nombre, DNI, Curso, Empresa, Calificación, Check, Fecha, Email) y plantilla Docs con marcadores <<curso>>, <<empresa>>, <<nombre>>, <<dni>>, <<calific>>, <<fecha>> e imagen incrustada (revisar salto de página al exportar a PDF).',
-        urlRepo: 'https://github.com/Adrian97-alt/Portafolio-Adrian-Sanchez-Montero',
-        archivos: [
-          {
-            nombre: 'Código.gs (optimizado)',
-            codigo: `const ID_PLANTILLA_DOC = '1Ew2lit-pwTl4xo_Ta_KJgc4GnBZwOPxYoB3-fbRY32Y';
+        nombre: "Código.gs (optimizado)",
+        codigo: `const ID_PLANTILLA_DOC = '1Ew2lit-pwTl4xo_Ta_KJgc4GnBZwOPxYoB3-fbRY32Y';
 
 function insertarDatos() {
   const ui = SpreadsheetApp.getUi();
@@ -596,78 +608,79 @@ function obtenerTextoFecha() {
   ];
   // Corregido: getDate() devuelve el día del mes (getDay() devolvía día de la semana)
   return 'Certificado emitido el día ' + fecha.getDate() + ' de ' + meses[fecha.getMonth()] + ' de ' + fecha.getFullYear();
-}`
-          }
-        ]
-      }
-    ];
+}`,
+      },
+    ],
+  },
+];
 
-    /* =====================================================================
+/* =====================================================================
        Referencias al DOM y estado de la aplicación
        ===================================================================== */
-    const grid = document.getElementById('projects-grid');
-    const projectCount = document.getElementById('project-count');
-    const filterButtons = document.querySelectorAll('.filter-btn');
+const grid = document.getElementById("projects-grid");
+const projectCount = document.getElementById("project-count");
+const filterButtons = document.querySelectorAll(".filter-btn");
 
-    const modal = document.getElementById('project-modal');
-    const modalIcon = document.getElementById('modal-icon');
-    const modalTitle = document.getElementById('modal-title');
-    const modalBadge = document.getElementById('modal-badge');
-    const modalSummary = document.getElementById('modal-summary');
-    const modalLearnings = document.getElementById('modal-learnings');
-    const modalReq = document.getElementById('modal-req');
-    const modalTabs = document.getElementById('modal-tabs');
-    const modalCode = document.getElementById('modal-code');
-    const modalRepoLink = document.getElementById('modal-repo-link');
-    const copyCodeBtn = document.getElementById('copy-code-btn');
-    const copyFeedback = document.getElementById('copy-feedback');
-    const closeModalBtn = document.getElementById('modal-close');
-    const closeModalFooterBtn = document.getElementById('modal-close-footer');
+const modal = document.getElementById("project-modal");
+const modalIcon = document.getElementById("modal-icon");
+const modalTitle = document.getElementById("modal-title");
+const modalBadge = document.getElementById("modal-badge");
+const modalSummary = document.getElementById("modal-summary");
+const modalLearnings = document.getElementById("modal-learnings");
+const modalReq = document.getElementById("modal-req");
+const modalTabs = document.getElementById("modal-tabs");
+const modalCode = document.getElementById("modal-code");
+const modalRepoLink = document.getElementById("modal-repo-link");
+const copyCodeBtn = document.getElementById("copy-code-btn");
+const copyFeedback = document.getElementById("copy-feedback");
+const closeModalBtn = document.getElementById("modal-close");
+const closeModalFooterBtn = document.getElementById("modal-close-footer");
 
-    const themeToggle = document.getElementById('theme-toggle');
-    const themeIcon = document.getElementById('theme-icon');
-    const themeLabel = document.getElementById('theme-label');
+const themeToggle = document.getElementById("theme-toggle");
+const themeIcon = document.getElementById("theme-icon");
+const themeLabel = document.getElementById("theme-label");
 
-    let ultimoElementoEnfocado = null;
-    let codigoActual = '';
+let ultimoElementoEnfocado = null;
+let codigoActual = "";
 
-    /* =====================================================================
+/* =====================================================================
        Tema Claro / Oscuro con persistencia en localStorage
        ===================================================================== */
-    function aplicarTema(tema) {
-      document.documentElement.setAttribute('data-theme', tema);
-      themeIcon.textContent = tema === 'dark' ? '☀️' : '🌙';
-      themeLabel.textContent = tema === 'dark' ? 'Claro' : 'Oscuro';
-      localStorage.setItem('portfolio-theme', tema);
-    }
+function aplicarTema(tema) {
+  document.documentElement.setAttribute("data-theme", tema);
+  themeIcon.textContent = tema === "dark" ? "☀️" : "🌙";
+  themeLabel.textContent = tema === "dark" ? "Claro" : "Oscuro";
+  localStorage.setItem("portfolio-theme", tema);
+}
 
-    const temaGuardado = localStorage.getItem('portfolio-theme');
-    aplicarTema(temaGuardado || 'light');
+const temaGuardado = localStorage.getItem("portfolio-theme");
+aplicarTema(temaGuardado || "light");
 
-    themeToggle.addEventListener('click', () => {
-      const actual = document.documentElement.getAttribute('data-theme');
-      aplicarTema(actual === 'dark' ? 'light' : 'dark');
-    });
+themeToggle.addEventListener("click", () => {
+  const actual = document.documentElement.getAttribute("data-theme");
+  aplicarTema(actual === "dark" ? "light" : "dark");
+});
 
-    /* =====================================================================
+/* =====================================================================
        Renderizado de tarjetas y filtrado
        ===================================================================== */
-    function renderizarProyectos(categoria) {
-      const filtrados = categoria === 'Todos'
-        ? proyectos
-        : proyectos.filter(p => p.categoria === categoria);
+function renderizarProyectos(categoria) {
+  const filtrados =
+    categoria === "Todos"
+      ? proyectos
+      : proyectos.filter((p) => p.categoria === categoria);
 
-      grid.innerHTML = '';
+  grid.innerHTML = "";
 
-      filtrados.forEach(proyecto => {
-        const card = document.createElement('article');
-        card.className = 'card';
+  filtrados.forEach((proyecto) => {
+    const card = document.createElement("article");
+    card.className = "card";
 
-        const etiquetasHtml = proyecto.etiquetas
-          .map(t => `<span class="tag">${t}</span>`)
-          .join('');
+    const etiquetasHtml = proyecto.etiquetas
+      .map((t) => `<span class="tag">${t}</span>`)
+      .join("");
 
-        card.innerHTML = `
+    card.innerHTML = `
           <div>
             <div class="card-top">
               <span class="card-icon" aria-hidden="true">${proyecto.icono}</span>
@@ -682,118 +695,142 @@ function obtenerTextoFecha() {
           </div>
         `;
 
-        card.querySelector('[data-open]').addEventListener('click', (e) => {
-          abrirModal(proyecto, e.currentTarget);
-        });
-
-        grid.appendChild(card);
-      });
-
-      projectCount.textContent = filtrados.length === 1
-        ? 'Mostrando 1 proyecto'
-        : `Mostrando ${filtrados.length} proyectos`;
-    }
-
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach(b => b.setAttribute('aria-pressed', 'false'));
-        btn.setAttribute('aria-pressed', 'true');
-        renderizarProyectos(btn.dataset.filter);
-      });
+    card.querySelector("[data-open]").addEventListener("click", (e) => {
+      abrirModal(proyecto, e.currentTarget);
     });
 
-    /* =====================================================================
+    grid.appendChild(card);
+  });
+
+  projectCount.textContent =
+    filtrados.length === 1
+      ? "Mostrando 1 proyecto"
+      : `Mostrando ${filtrados.length} proyectos`;
+}
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterButtons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+    btn.setAttribute("aria-pressed", "true");
+    renderizarProyectos(btn.dataset.filter);
+  });
+});
+
+/* =====================================================================
        UF1843: Modal accesible con pestañas de archivos y cierre con Escape
        ===================================================================== */
-    function mostrarArchivoEnModal(archivos, indice) {
-      const archivo = archivos[indice];
-      codigoActual = archivo.codigo;
-      modalCode.textContent = archivo.codigo;
-      copyFeedback.textContent = '';
+function mostrarArchivoEnModal(archivos, indice) {
+  const archivo = archivos[indice];
+  codigoActual = archivo.codigo;
+  modalCode.textContent = archivo.codigo;
+  copyFeedback.textContent = "";
 
-      Array.from(modalTabs.querySelectorAll('.tab-btn')).forEach((tab, idx) => {
-        tab.setAttribute('aria-selected', idx === indice ? 'true' : 'false');
-      });
-    }
+  Array.from(modalTabs.querySelectorAll(".tab-btn")).forEach((tab, idx) => {
+    tab.setAttribute("aria-selected", idx === indice ? "true" : "false");
+  });
+}
 
-    function abrirModal(proyecto, botonOrigen) {
-      ultimoElementoEnfocado = botonOrigen;
+function abrirModal(proyecto, botonOrigen) {
+  ultimoElementoEnfocado = botonOrigen;
 
-      modalIcon.textContent = proyecto.icono;
-      modalTitle.textContent = proyecto.titulo;
-      modalBadge.textContent = proyecto.categoria;
-      modalSummary.textContent = proyecto.resumen;
-      modalReq.textContent = proyecto.requisitos;
-      modalRepoLink.href = proyecto.urlRepo;
+  modalIcon.textContent = proyecto.icono;
+  modalTitle.textContent = proyecto.titulo;
+  modalBadge.textContent = proyecto.categoria;
+  modalSummary.textContent = proyecto.resumen;
+  modalReq.textContent = proyecto.requisitos;
+  modalRepoLink.href = proyecto.urlRepo;
 
-      modalLearnings.innerHTML = '';
-      proyecto.queAprendi.forEach(item => {
-        const li = document.createElement('li');
-        li.textContent = item;
-        modalLearnings.appendChild(li);
-      });
+  modalLearnings.innerHTML = "";
+  proyecto.queAprendi.forEach((item) => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    modalLearnings.appendChild(li);
+  });
 
-      modalTabs.innerHTML = '';
-      proyecto.archivos.forEach((archivo, idx) => {
-        const tab = document.createElement('button');
-        tab.type = 'button';
-        tab.className = 'tab-btn';
-        tab.setAttribute('role', 'tab');
-        tab.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
-        tab.textContent = archivo.nombre;
-        tab.addEventListener('click', () => mostrarArchivoEnModal(proyecto.archivos, idx));
-        modalTabs.appendChild(tab);
-      });
+  modalTabs.innerHTML = "";
+  proyecto.archivos.forEach((archivo, idx) => {
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.className = "tab-btn";
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+    tab.textContent = archivo.nombre;
+    tab.addEventListener("click", () =>
+      mostrarArchivoEnModal(proyecto.archivos, idx),
+    );
+    modalTabs.appendChild(tab);
+  });
 
-      mostrarArchivoEnModal(proyecto.archivos, 0);
+  mostrarArchivoEnModal(proyecto.archivos, 0);
 
-      modal.classList.add('is-open');
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-      closeModalBtn.focus();
-    }
+  modal.classList.add("is-open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  closeModalBtn.focus();
+}
 
-    function cerrarModal() {
-      modal.classList.remove('is-open');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-      if (ultimoElementoEnfocado) {
-        ultimoElementoEnfocado.focus();
-      }
-    }
+function cerrarModal() {
+  modal.classList.remove("is-open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  if (ultimoElementoEnfocado) {
+    ultimoElementoEnfocado.focus();
+  }
+}
 
-    closeModalBtn.addEventListener('click', cerrarModal);
-    closeModalFooterBtn.addEventListener('click', cerrarModal);
+closeModalBtn.addEventListener("click", cerrarModal);
+closeModalFooterBtn.addEventListener("click", cerrarModal);
 
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) cerrarModal();
-    });
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) cerrarModal();
+});
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-        cerrarModal();
-      }
-    });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && modal.classList.contains("is-open")) {
+    cerrarModal();
+  }
+});
 
-    /* Copiar código al portapapeles (compatible con iframes) */
-    copyCodeBtn.addEventListener('click', () => {
-      const areaTemporal = document.createElement('textarea');
-      areaTemporal.value = codigoActual;
-      areaTemporal.style.position = 'fixed';
-      areaTemporal.style.opacity = '0';
-      document.body.appendChild(areaTemporal);
-      areaTemporal.select();
+/* Copiar código al portapapeles (compatible con iframes) */
+copyCodeBtn.addEventListener("click", () => {
+  const areaTemporal = document.createElement("textarea");
+  areaTemporal.value = codigoActual;
+  areaTemporal.style.position = "fixed";
+  areaTemporal.style.opacity = "0";
+  document.body.appendChild(areaTemporal);
+  areaTemporal.select();
 
-      try {
-        document.execCommand('copy');
-        copyFeedback.textContent = '¡Copiado!';
-        setTimeout(() => { copyFeedback.textContent = ''; }, 2500);
-      } catch (err) {
-        copyFeedback.textContent = 'Error al copiar';
-      }
+  try {
+    document.execCommand("copy");
+    copyFeedback.textContent = "¡Copiado!";
+    setTimeout(() => {
+      copyFeedback.textContent = "";
+    }, 2500);
+  } catch (err) {
+    copyFeedback.textContent = "Error al copiar";
+  }
 
-      document.body.removeChild(areaTemporal);
-    });
+  document.body.removeChild(areaTemporal);
+});
 
-    // Inicialización
-    renderizarProyectos('Todos');
+// Inicialización
+renderizarProyectos("Todos");
+
+function avanceBarra() {
+  const barra = document.querySelector(".progreso-scroll__barra"); //
+  const etiquetaBody = document.querySelector("body");
+
+  if (barra && etiquetaBody) {
+    const alturaBody = etiquetaBody.offsetHeight;
+
+    const scrollRealizado = window.scrollY;
+
+    const alturaScroleable = alturaBody - window.innerHeight;
+
+    const porcentajeRecorrido = (scrollRealizado / alturaScroleable) * 100;
+
+    barra.style.width = porcentajeRecorrido + "%";
+  }
+}
+
+window.addEventListener("scroll", avanceBarra);

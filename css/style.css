@@ -48,6 +48,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -85,13 +89,29 @@ body {
   left: 0;
   width: 100%;
   height: 6px;
-  background: #60a5fa;
+  background: #93c5fd;
 }
 
 .progreso-scroll__barra {
   width: 0%;
   height: 100%;
   background: #1e40af;
+}
+
+.boton-subir {
+  position: fixed;
+  bottom: 90px;
+  right: 2px;
+  padding: 0.6rem;
+  text-align: center;
+  cursor: pointer;
+  display: none;
+}
+
+.boton-subir svg {
+  width: 30px;
+  height: 30px;
+  fill: #60a5fa; 
 }
 
 /* Foco visible claro para navegación con teclado */
@@ -134,7 +154,7 @@ body {
   font-size: 1.05rem;
 }
 
-.brand:hover{
+.brand:hover {
   color: var(--primary);
 }
 

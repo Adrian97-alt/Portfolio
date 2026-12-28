@@ -7,7 +7,7 @@ const proyectos = [
     titulo: "Envío de tareas pendientes (Consultora Financiera)",
     categoria: "Gmail",
     etiquetas: ["Sheets", "Gmail", "Filtros"],
-    icono: "⚡",
+    icono: "\u{1F4E4}",
     resumen:
       "Menú personalizado en Google Sheets que pide el nombre de un responsable, filtra visualmente sus tareas no completadas y le envía un correo HTML replicando los colores y estructura de la tabla original.",
     queAprendi: [
@@ -165,7 +165,7 @@ function filtrarYEnviarCorreo() {
     titulo: "Dashboard financiero automático (Taller Mecánico)",
     categoria: "Sheets",
     etiquetas: ["Sheets", "Gráficos", "KPIs"],
-    icono: "📊",
+    icono: "\u{1F4CA}",
     resumen:
       'Genera o actualiza de forma idempotente la pestaña "Dashboard Taller" con 4 tarjetas KPI vinculadas por fórmulas y 4 gráficos nativos a partir de la hoja "Datos Financieros".',
     queAprendi: [
@@ -334,7 +334,7 @@ function generarDashboardTaller() {
     titulo: "Barra lateral de estilos personalizados (Google Sheets)",
     categoria: "HTML Service",
     etiquetas: ["HtmlService", "Bootstrap 5", "PropertiesService"],
-    icono: "🎨",
+    icono: "\u{1F58C}",
     resumen:
       "Complemento con barra lateral HTML que permite crear, guardar, aplicar y eliminar estilos de celda reutilizables (color de texto, fondo y tamaño de fuente) persistiendo los datos en el documento.",
     queAprendi: [
@@ -498,7 +498,7 @@ function borrarTodo() {
     titulo: "Combinar correspondencia: Certificados en Docs, PDF y Gmail",
     categoria: "Docs",
     etiquetas: ["Docs", "Drive", "PDF", "getValues"],
-    icono: "📄",
+    icono: "\u{1F4C3}",
     resumen:
       "Versión optimizada con getValues() y setValues() que duplica una plantilla de Google Docs, sustituye marcadores desde un documento base, genera varios documentos sin copiar y pegar, exporta a PDF en Drive y envía cada certificado por correo marcando el estado en la hoja.",
     queAprendi: [
@@ -648,7 +648,7 @@ let codigoActual = "";
        ===================================================================== */
 function aplicarTema(tema) {
   document.documentElement.setAttribute("data-theme", tema);
-  themeIcon.textContent = tema === "dark" ? "☀️" : "🌙";
+  themeIcon.textContent = tema === "dark" ? "\u{1F31E}" : "\u{1F31B}";
   themeLabel.textContent = tema === "dark" ? "Claro" : "Oscuro";
   localStorage.setItem("portfolio-theme", tema);
 }
@@ -816,6 +816,7 @@ copyCodeBtn.addEventListener("click", () => {
 // Inicialización
 renderizarProyectos("Todos");
 
+/* Progreso barra al hacer scroll por la pagina */
 function avanceBarra() {
   const barra = document.querySelector(".progreso-scroll__barra"); //
   const etiquetaBody = document.querySelector("body");
@@ -834,3 +835,19 @@ function avanceBarra() {
 }
 
 window.addEventListener("scroll", avanceBarra);
+
+
+/* Boton para subir hacia el principio de la pagina */
+const botonSubir = document.querySelector(".boton-subir");
+
+function mostrarBtnSubir() {
+  const posY = parseInt(window.scrollY); 
+  if (posY >= 550) {
+    botonSubir.style.display = "inline-block"; 
+  } else {
+    botonSubir.style.display = "none"; 
+  }
+  console.log(posY);
+}
+
+window.addEventListener("scroll", mostrarBtnSubir);

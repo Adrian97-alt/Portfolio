@@ -134,6 +134,10 @@ body {
   font-size: 1.05rem;
 }
 
+.brand:hover{
+  color: var(--primary);
+}
+
 .brand-badge {
   display: inline-flex;
   align-items: center;

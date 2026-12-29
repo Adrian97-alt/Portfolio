@@ -20,8 +20,13 @@ const proyectos = [
     requisitos:
       'Hoja llamada "Hoja 1" con encabezados en B8:J8 y datos en B9:J23 (Col D: Responsable, Col E: Email, Col J: Estado). Requiere permisos de Sheets y Gmail.',
     urlRepo:
-      "https://github.com/Adrian97-alt/Portafolio-Adrian-Sanchez-Montero",
+      "https://docs.google.com/spreadsheets/d/13qg14PI-jtl-j2IKl3bPfkR_v5F2CRaY0ib1OHBj1yo/edit?usp=sharing",
     archivos: [
+      {
+        nombre: "Hoja de calculo",
+        tipo: "iframe",
+        url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRMGYsEWff0tL9cotVZ3H6qGYrkKtFdzuNY8mZ8xqTaymKvItNIWSbRS9bDo_vVM79EExxOjK31yxmF/pubhtml?widget=true&headers=false",
+      },
       {
         nombre: "Código.gs",
         codigo: `/**
@@ -29,7 +34,7 @@ const proyectos = [
  */
 function onOpen() {
   SpreadsheetApp.getUi()
-    .createMenu('⚡ Gestión Consultora')
+    .createMenu('Gestión Consultora')
     .addItem('Filtrar y Enviar Tareas Pendientes', 'filtrarYEnviarCorreo')
     .addToUi();
 }
@@ -177,8 +182,13 @@ function filtrarYEnviarCorreo() {
     requisitos:
       'Pestaña "Datos Financieros" con totales anuales en fila 17 y datos en el rango A4:R17. Requiere permisos de Google Sheets.',
     urlRepo:
-      "https://github.com/Adrian97-alt/Portafolio-Adrian-Sanchez-Montero",
+      "https://docs.google.com/spreadsheets/d/1kfMXDjHW_KF1BNgqBBR6cXaYLLLsQm_HQ7ncOvJyRtk/edit?usp=sharing",
     archivos: [
+      {
+        nombre: "Hoja de calculo",
+        tipo: "iframe",
+        url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS42lWuTyqwlkmtyTFcGTerogt2rfI8Y9xEi4aF-wl2T-UPKLehIc35_u3ae1Zz5lsXou5mN3gfGfYQ/pubhtml",
+      },
       {
         nombre: "Código.gs",
         codigo: `/**
@@ -346,8 +356,13 @@ function generarDashboardTaller() {
     requisitos:
       'Requiere crear ambos archivos ("Código.gs" y "barraLateral.html") en el proyecto de Apps Script y otorgar permisos de Google Sheets.',
     urlRepo:
-      "https://github.com/Adrian97-alt/Portafolio-Adrian-Sanchez-Montero",
+      "https://docs.google.com/spreadsheets/d/1u8BVjqC6hZPklRhgZQZU7vmlutwKneCSbB0ZWjAZN94/edit?usp=sharing",
     archivos: [
+      {
+        nombre: "Hoja de calculo",
+        tipo: "iframe",
+        url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTw7FwIdpR54MhAZrtdwJW2bCYGdlFfFYzbeIqWJwUG_Wd-BOqttmRsWgyq4Dmnk7HAKT2mXgfPgiOJ/pubhtml",
+      },
       {
         nombre: "Código.gs",
         codigo: `let estilos_sheet = PropertiesService.getDocumentProperties();
@@ -510,8 +525,13 @@ function borrarTodo() {
     requisitos:
       "Hoja con columnas A:H (Nombre, DNI, Curso, Empresa, Calificación, Check, Fecha, Email) y plantilla Docs con marcadores <<curso>>, <<empresa>>, <<nombre>>, <<dni>>, <<calific>>, <<fecha>> e imagen incrustada (revisar salto de página al exportar a PDF).",
     urlRepo:
-      "https://github.com/Adrian97-alt/Portafolio-Adrian-Sanchez-Montero",
+      "https://drive.google.com/drive/folders/144aE1hDwPbmX--OBxrQG_-e5ASyHf2_V?usp=sharing",
     archivos: [
+      {
+        nombre: "Hoja de calculo",
+        tipo: "iframe",
+        url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSsm8i3OUotKoBr_fjDrmPzbN4sosVMQtiJhpj6Pc--_TnZr4iEzfnFPqVt-hdADxspWw3PkGihX0nW/pubhtml",
+      },
       {
         nombre: "Código.gs (optimizado)",
         codigo: `const ID_PLANTILLA_DOC = '1Ew2lit-pwTl4xo_Ta_KJgc4GnBZwOPxYoB3-fbRY32Y';
@@ -643,6 +663,15 @@ const themeLabel = document.getElementById("theme-label");
 let ultimoElementoEnfocado = null;
 let codigoActual = "";
 
+// Visor de la hoja de cálculo (se coloca junto al bloque de código)
+const bloqueCodigo = modalCode.closest("pre") || modalCode;
+const visorHoja = document.createElement("iframe");
+visorHoja.style.width = "100%";
+visorHoja.style.height = "450px";
+visorHoja.style.border = "0";
+visorHoja.style.display = "none";
+bloqueCodigo.after(visorHoja);
+
 /* =====================================================================
        Tema Claro / Oscuro con persistencia en localStorage
        ===================================================================== */
@@ -721,9 +750,24 @@ filterButtons.forEach((btn) => {
        ===================================================================== */
 function mostrarArchivoEnModal(archivos, indice) {
   const archivo = archivos[indice];
-  codigoActual = archivo.codigo;
-  modalCode.textContent = archivo.codigo;
+  const esHoja = archivo.tipo === "iframe";
+
+  codigoActual = esHoja ? "" : archivo.codigo;
+  modalCode.textContent = codigoActual;
   copyFeedback.textContent = "";
+
+  if (esHoja) {
+    visorHoja.title = archivo.nombre;
+    // Solo recarga si la dirección es distinta
+    if (visorHoja.getAttribute("src") !== archivo.url) {
+      visorHoja.src = archivo.url;
+    }
+  }
+
+  // Muestra la hoja o el código, según la pestaña
+  visorHoja.style.display = esHoja ? "block" : "none";
+  bloqueCodigo.style.display = esHoja ? "none" : "";
+  copyCodeBtn.style.display = esHoja ? "none" : "";
 
   Array.from(modalTabs.querySelectorAll(".tab-btn")).forEach((tab, idx) => {
     tab.setAttribute("aria-selected", idx === indice ? "true" : "false");
@@ -761,7 +805,9 @@ function abrirModal(proyecto, botonOrigen) {
     modalTabs.appendChild(tab);
   });
 
-  mostrarArchivoEnModal(proyecto.archivos, 0);
+  // Abre en el primer archivo de código: la hoja se ve al pulsar su pestaña
+  const inicial = proyecto.archivos.findIndex((a) => a.tipo !== "iframe");
+  mostrarArchivoEnModal(proyecto.archivos, inicial);
 
   modal.classList.add("is-open");
   modal.setAttribute("aria-hidden", "false");
@@ -836,16 +882,15 @@ function avanceBarra() {
 
 window.addEventListener("scroll", avanceBarra);
 
-
 /* Boton para subir hacia el principio de la pagina */
 const botonSubir = document.querySelector(".boton-subir");
 
 function mostrarBtnSubir() {
-  const posY = parseInt(window.scrollY); 
+  const posY = parseInt(window.scrollY);
   if (posY >= 550) {
-    botonSubir.style.display = "inline-block"; 
+    botonSubir.style.display = "inline-block";
   } else {
-    botonSubir.style.display = "none"; 
+    botonSubir.style.display = "none";
   }
   console.log(posY);
 }

@@ -23,7 +23,7 @@ const proyectos = [
       "https://docs.google.com/spreadsheets/d/13qg14PI-jtl-j2IKl3bPfkR_v5F2CRaY0ib1OHBj1yo/edit?usp=sharing",
     archivos: [
       {
-        nombre: "Hoja de calculo",
+        nombre: "Hoja de cálculo",
         tipo: "iframe",
         url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRMGYsEWff0tL9cotVZ3H6qGYrkKtFdzuNY8mZ8xqTaymKvItNIWSbRS9bDo_vVM79EExxOjK31yxmF/pubhtml?widget=true&headers=false",
       },
@@ -185,7 +185,7 @@ function filtrarYEnviarCorreo() {
       "https://docs.google.com/spreadsheets/d/1kfMXDjHW_KF1BNgqBBR6cXaYLLLsQm_HQ7ncOvJyRtk/edit?usp=sharing",
     archivos: [
       {
-        nombre: "Hoja de calculo",
+        nombre: "Hoja de cálculo",
         tipo: "iframe",
         url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS42lWuTyqwlkmtyTFcGTerogt2rfI8Y9xEi4aF-wl2T-UPKLehIc35_u3ae1Zz5lsXou5mN3gfGfYQ/pubhtml",
       },
@@ -359,7 +359,7 @@ function generarDashboardTaller() {
       "https://docs.google.com/spreadsheets/d/1u8BVjqC6hZPklRhgZQZU7vmlutwKneCSbB0ZWjAZN94/edit?usp=sharing",
     archivos: [
       {
-        nombre: "Hoja de calculo",
+        nombre: "Hoja de cálculo",
         tipo: "iframe",
         url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTw7FwIdpR54MhAZrtdwJW2bCYGdlFfFYzbeIqWJwUG_Wd-BOqttmRsWgyq4Dmnk7HAKT2mXgfPgiOJ/pubhtml",
       },
@@ -528,7 +528,7 @@ function borrarTodo() {
       "https://drive.google.com/drive/folders/144aE1hDwPbmX--OBxrQG_-e5ASyHf2_V?usp=sharing",
     archivos: [
       {
-        nombre: "Hoja de calculo",
+        nombre: "Hoja de cálculo",
         tipo: "iframe",
         url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSsm8i3OUotKoBr_fjDrmPzbN4sosVMQtiJhpj6Pc--_TnZr4iEzfnFPqVt-hdADxspWw3PkGihX0nW/pubhtml",
       },

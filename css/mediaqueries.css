@@ -1,13 +1,18 @@
 @media (max-width: 700px) {
-      .header-inner {
-        flex-wrap: wrap;
-      }
-      .card-actions {
-        flex-direction: column;
-      }
+  .header-inner {
+    flex-wrap: wrap;
+  }
+  .card-actions {
+    flex-direction: column;
+  }
 
-      .site-header{
-				padding-left: 20px;
-        padding-right: 20px;
-			}
-    }
+  .site-header {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .brand-cv .brand-badge,
+  .brand-cv svg {
+    flex-shrink: 0;
+  }
+}

@@ -166,7 +166,7 @@ a:active {
 }
 
 .brand:hover {
-  color: var(--primary);
+  color: var(--primary-hover);
 }
 
 .brand-cv{
@@ -174,13 +174,13 @@ a:active {
   align-items: center;
   gap: 0.65rem;
   text-decoration: none;
-  fill: var(--text-code);
+  fill: var(--text-main);
   font-weight: 700;
   font-size: 1.05rem;
 }
 
 .brand-cv:hover{
-  color: var(--primary);
+  color: var(--primary-hover);
 }
 
 
